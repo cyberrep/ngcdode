@@ -12,17 +12,23 @@ Todo lo que cambió en el **menú** (`BOOT.ISO`), en el **firmware NGCD** (loade
 
 ---
 
-## 🚀 Menú — 1.1
+## 🚀 Menú (BOOT) — 1.1
 
-- 🎮 **Menú dentro del juego.** Durante el juego, abre un menú sobre el juego en pausa con **Cheats** (se activan y desactivan en el momento en que los marcas) y los **DIP switches** de ese juego, en el formato visual del ODE y traducido al portugués, español e inglés.
-- 💾 **DIPs guardados por juego** (carpeta `.dips`, un archivo por juego); vuelven solos la próxima vez. Guarda en silencio, solo lo que cambió.
+*Los cambios del propio menú (el `BOOT.ISO`). El menú dentro del juego (Cheats y DIPs) es del **loader** — mira [Firmware](#-firmware-ngcd).*
+
 - 🔄 **"Leer de nuevo la SD" con barra de progreso, como el 3DO.** Abre una ventana con la barra mientras lee los juegos y termina con la lista guardada y el total.
-- 🗂️ **Lista de juegos guardada.** El menú guarda la lista leída de la tarjeta (`.config/ngcdgames.ode`) y la próxima vez carga rápido. **Leer al encender**: Sí, Solo si hay nuevos, o No. La grabación es a prueba de interrupción — si se corta a la mitad, nunca deja la lista dañada.
-- 🐛 **Corregido el fallo de la lista guardada en 0 bytes.** Si "Leer de nuevo la SD" se interrumpía a la mitad (mando sin pila, corte de luz, error de la tarjeta), `ngcdgames.ode` quedaba vacío y el menú se trababa en el siguiente arranque. Ahora la lista se escribe en un archivo temporal y solo reemplaza a la definitiva cuando está completa; una lista vacía o dañada se borra y se rehace sola.
+- 🗂️ **Lista de juegos guardada.** El menú guarda la lista leída de la tarjeta (`.config/ngcdgames.ode`) y la próxima vez carga rápido. **Leer al encender**: Sí, Solo si hay nuevos, o No.
 - 🧪 **Prueba del Dispositivo, como el 3DO.** Comprueba las versiones, la tarjeta y la lista guardada, y guarda un `ngcddiag.txt` en la tarjeta.
 - ⭐ **Favoritos, Recientes y Estadísticas vacíos** muestran un aviso en una ventana, en vez de abrir una lista vacía.
-- Correcciones: conteo en singular (**"1 juego"** en vez de "1 juegos"); pantalla de carga sin la lluvia.
+- Conteo en singular (**"1 juego"** en vez de "1 juegos"); pantalla de carga sin la lluvia.
 - **Acerca de** muestra **Menú 1.1**.
+
+### 🐛 Fallos corregidos
+- **Lista guardada en 0 bytes.** Si "Leer de nuevo la SD" se interrumpía a la mitad (mando sin pila, corte de luz, error de la tarjeta), `ngcdgames.ode` quedaba vacío y el menú se trababa en el siguiente arranque. Ahora la lista se escribe en un archivo temporal y solo reemplaza a la definitiva cuando está completa; una lista vacía o dañada se borra y se rehace sola.
+
+### 🌐 Página (index.html)
+- La cabecera muestra las versiones nuevas: **menú 1.1** y **loader NGCD 13** ("En la tarjeta" también reconoce el loader 13).
+- Las **Novedades** de la página traen la lista de la 1.1 en los 3 idiomas.
 
 ---
 
@@ -124,15 +130,18 @@ El firmware viene en un `.WAD` con tres partes: el **loader** (el parche de la B
 
 ### NGCD 13 (loader NGCD 13 · MCU NGCD 00.12 · CPLD 00.03)
 
-**Loader NGCD 13**
-- 🎮 **Menú dentro del juego**: el loader dibuja, sobre el juego en pausa, el menú con **Cheats** y los **DIP switches** de ese juego, usando la capa de texto de la consola. Es la base del menú dentro del juego del menú NGCD.
+**🎮 Loader NGCD 13** — lo que cambió en esta versión:
+- **Menú dentro del juego**: el loader dibuja, sobre el juego en pausa, el menú con **Cheats** (se activan y desactivan en el momento en que los marcas) y los **DIP switches** de ese juego, usando la capa de texto de la consola, en el formato visual del ODE y traducido al portugués, español e inglés.
+- **DIPs guardados por juego**: la elección de los DIP switches se guarda en la carpeta `.dips` (un archivo por juego, por NGH) y vuelve sola la próxima vez. Guarda en silencio, solo lo que cambió.
 - La pantalla del SD Loader muestra la versión como **NGCD 00.13**.
 
-**MCU NGCD 00.12** — el programa del microcontrolador sigue siendo **00.12** (sin cambio en el chip), con los comandos de archivo y el espacio de la tarjeta de la 1.0.
+**⚙️ MCU NGCD 00.12** — **sin cambio en la 1.1.** Es nuestro **00.12** del lanzamiento 1.0 (los comandos de archivo, el *seek* y el espacio de la tarjeta SD; la versión de furrtek es la **00.11**). Las novedades del MCU 00.12 están en el changelog de la **1.0**, más abajo.
+
+**🧩 CPLD 00.03** — sin cambio (el original).
 
 ### NGCD 00.12 (loader NGCD 12 · MCU NGCD 00.12 · CPLD 00.03)
 
-**MCU NGCD 00.12**
+**⚙️ MCU NGCD 00.12 — nuestro MCU.** Partimos del **00.11** de furrtek y creamos el **00.12**, que añade:
 - 📁 **Comandos de archivo** para el menú: abrir, leer en cualquier punto (*seek*), grabar, listar carpetas, crear carpetas, borrar y renombrar.
 - 📊 **Espacio de la tarjeta SD** (total y libre).
 - Es lo que permite los medios en `.media`, los paquetes de portadas, las opciones en `.config`, el gestor de partidas, la extracción de la BIOS y la actualización desde el menú. Compatible con todo lo que hacía el MCU 00.11.
