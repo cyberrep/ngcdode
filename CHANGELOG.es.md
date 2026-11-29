@@ -4,10 +4,25 @@
 
 Todo lo que cambió en el **menú** (`BOOT.ISO`), en el **firmware NGCD** (loader + MCU) y en las **herramientas** (página web y `generate_usb.py`), de la versión más nueva a la más antigua.
 
+- [Menú — 1.1](#-menú--11)
 - [Menú — 1.0](#-menú--10)
 - [Menú — antes de la 1.0 (versiones 0.x)](#-menú--antes-de-la-10-versiones-0x)
 - [Firmware NGCD](#-firmware-ngcd)
 - [Herramientas (página, generate_usb.py)](#-herramientas-página-generate_usbpy)
+
+---
+
+## 🚀 Menú — 1.1
+
+- 🎮 **Menú dentro del juego.** Durante el juego, abre un menú sobre el juego en pausa con **Cheats** (se activan y desactivan en el momento en que los marcas) y los **DIP switches** de ese juego, en el formato visual del ODE y traducido al portugués, español e inglés.
+- 💾 **DIPs guardados por juego** (carpeta `.dips`, un archivo por juego); vuelven solos la próxima vez. Guarda en silencio, solo lo que cambió.
+- 🔄 **"Leer de nuevo la SD" con barra de progreso, como el 3DO.** Abre una ventana con la barra mientras lee los juegos y termina con la lista guardada y el total.
+- 🗂️ **Lista de juegos guardada.** El menú guarda la lista leída de la tarjeta (`.config/ngcdgames.ode`) y la próxima vez carga rápido. **Leer al encender**: Sí, Solo si hay nuevos, o No. La grabación es a prueba de interrupción — si se corta a la mitad, nunca deja la lista dañada.
+- 🐛 **Corregido el fallo de la lista guardada en 0 bytes.** Si "Leer de nuevo la SD" se interrumpía a la mitad (mando sin pila, corte de luz, error de la tarjeta), `ngcdgames.ode` quedaba vacío y el menú se trababa en el siguiente arranque. Ahora la lista se escribe en un archivo temporal y solo reemplaza a la definitiva cuando está completa; una lista vacía o dañada se borra y se rehace sola.
+- 🧪 **Prueba del Dispositivo, como el 3DO.** Comprueba las versiones, la tarjeta y la lista guardada, y guarda un `ngcddiag.txt` en la tarjeta.
+- ⭐ **Favoritos, Recientes y Estadísticas vacíos** muestran un aviso en una ventana, en vez de abrir una lista vacía.
+- Correcciones: conteo en singular (**"1 juego"** en vez de "1 juegos"); pantalla de carga sin la lluvia.
+- **Acerca de** muestra **Menú 1.1**.
 
 ---
 
@@ -21,7 +36,8 @@ Primera versión pública. Reúne todo lo hecho en las versiones de desarrollo (
 - 💿 **Portada por defecto con las esquinas redondeadas**, como las portadas de verdad.
 - 🎞️ **Carrusel FX más fluido**: lee antes las portadas hacia el lado al que avanzas, 2 pasos adelante.
 - **Unidad de CD**: se quitó la opción "Iniciar desde el CD" de las Opciones; la caja **CD** del menú principal ya lo hace.
-- 🔧 **Ajustes de la prueba en consola**: barras de la SD y de la NVRAM más largas, con los números más espaciados y la unidad (G, M, K) un poco a la derecha; prueba de control con el pie estándar (botón **B**: mantén para salir); número de serie en una línea como los demás; pestaña **CONSOLA** en el gestor de almacenamiento; el protector de pantalla ya no pierde partes mientras el menú cargaba portadas o vídeo.
+- 🖼️ **Medios en juegos con nombre de carpeta largo**: portadas, pantallas, vídeos y textos aparecen también cuando la carpeta tiene más de 25 letras (como los nombres de Redump). Antes el menú solo encontraba los medios de carpetas de hasta 25 letras. Graba la tarjeta de nuevo con la página o con `generate_usb.py`.
+- 🔧 **Ajustes de la prueba en consola**: barras de la SD y de la NVRAM más largas, con los números más espaciados y la unidad (G, M, K) un poco a la derecha; prueba de control con el pie estándar (**MANTÉN Ⓑ PARA SALIR**); información del SD Loader desde arriba, con el número de serie en una línea como los demás; pestaña **CONSOLA** en el gestor de almacenamiento; el protector de pantalla ya no pierde partes mientras el menú cargaba portadas o vídeo.
 - **Acerca de** muestra **Menú 1.00**, el firmware del loader, el MCU y el CPLD.
 
 Lo que tiene la 1.0, en resumen: 6 modos de vista (Lista, Portadas, Carrusel, Carrusel FX, Vitrina y Franja), vista previa en vídeo, portadas y pantallas en paquete, favoritos, recientes y estadísticas, filtro por género y país, ficha de cada juego en 3 idiomas, gestor de partidas, caja CD para la unidad de CD, extracción de la BIOS, actualización del firmware desde la consola, 10 músicas, 10 fondos y protector de pantalla.
@@ -106,6 +122,14 @@ Las versiones de desarrollo, de la más nueva a la más antigua.
 
 El firmware viene en un `.WAD` con tres partes: el **loader** (el parche de la BIOS de la consola), el **MCU** (el programa del microcontrolador del SD Loader) y el **CPLD**. Mira la explicación en el [README](README.es.md#-qué-hay-en-el-firmware-wad-loader-mcu-y-cpld).
 
+### NGCD 13 (loader NGCD 13 · MCU NGCD 00.12 · CPLD 00.03)
+
+**Loader NGCD 13**
+- 🎮 **Menú dentro del juego**: el loader dibuja, sobre el juego en pausa, el menú con **Cheats** y los **DIP switches** de ese juego, usando la capa de texto de la consola. Es la base del menú dentro del juego del menú NGCD.
+- La pantalla del SD Loader muestra la versión como **NGCD 00.13**.
+
+**MCU NGCD 00.12** — el programa del microcontrolador sigue siendo **00.12** (sin cambio en el chip), con los comandos de archivo y el espacio de la tarjeta de la 1.0.
+
 ### NGCD 00.12 (loader NGCD 12 · MCU NGCD 00.12 · CPLD 00.03)
 
 **MCU NGCD 00.12**
@@ -114,6 +138,7 @@ El firmware viene en un `.WAD` con tres partes: el **loader** (el parche de la B
 - Es lo que permite los medios en `.media`, los paquetes de portadas, las opciones en `.config`, el gestor de partidas, la extracción de la BIOS y la actualización desde el menú. Compatible con todo lo que hacía el MCU 00.11.
 
 **Loader NGCD 12**
+- ⏳ **Los juegos vuelven a mostrar la pantalla de carga estándar del Neo Geo CD** al abrirlos desde el menú NGCD (como en el firmware original). Solo el propio menú carga sin ella.
 - 🎮 **"Quit game" en el menú del juego vuelve al menú NGCD** (el `BOOT.ISO`), y ya no a la lista de carpetas del SD Loader. En modo seguro sigue en el menú del SD Loader.
 - La pantalla del SD Loader muestra la versión como **NGCD 00.12**.
 - 🚀 **Carga el menú NGCD solo al encender**, desde la carpeta `.boot` (o `_BOOT`, en tarjetas antiguas).
@@ -128,7 +153,13 @@ El firmware viene en un `.WAD` con tres partes: el **loader** (el parche de la B
 ## 🛠️ Herramientas (página, generate_usb.py)
 
 ### 📅 Noviembre de 2026 (menú 1.0)
-- **Página**: la cabecera muestra la versión del menú (1.0) y del firmware.
+- **Página**: la cabecera muestra la versión del menú (1.0) y del firmware, la de esta página y la de la tarjeta alineadas.
+- **Página — Renombrar**: 5 estilos de nombre (simple, americano, original, compacto y Redump completo), lista separada en identificados, confirmar versión y no identificados, elección de la versión buscando en Redump, y el `.bat` no sobrescribe nada que ya exista.
+- **Página — Medios → Textos**: **Copiar** (Sí/No) e **Idioma de los textos** (el del menú u otro). Textos de los juegos también en inglés y español, con los nombres de Redump como alias.
+- **Página — Renombrar**: cada carpeta dice en palabras qué le pasa (encontrada en Redump, con lo que sale del nombre letra a letra; varias versiones para elegir; fuera de la lista; nada cambia).
+- **Página**: aviso en la pantalla inicial cuando hay carpetas renombradas o nuevas desde la última grabación — el menú solo muestra sus portadas después de **Grabar** de nuevo.
+- **Página — ODE**: boot y WAD iguales a los de la tarjeta ya vienen marcados como **No** (otros, **Sí**).
+- **Página y `generate_usb.py`**: los archivos sueltos de `.media` usan el nombre de la carpeta cortado en 31 letras, el mismo del pak y de la lista (el SD Loader solo abre rutas de hasta 59 letras).
 - **Página y `generate_usb.py`**: **Formato de portadas y pantallas: PAK o Individual**, con la conversión de lo que ya está en la tarjeta (`--individual` en el generador).
 
 ### 📅 Noviembre de 2026 (menús 0.52 a 0.63)
