@@ -8,7 +8,7 @@ Menú (`BOOT.ISO`), firmware (`.WAD`: loader + MCU) y herramientas para el **Neo
 
 > **¿Prefieres hacerlo en el PC, o necesitas convertir juegos?** Ejecuta **`generate_usb.py`** — un **único archivo** que arregla los discos (`.chd`, `.nrg`, `.img`, `.iso` + mp3, `.zip`/`.7z`), descarga el arte, convierte portadas, pantallas y vídeos, arma los textos de los juegos y copia el menú y el firmware a la tarjeta.
 
-**Versiones actuales:** menú **1.1** · firmware **NGCD 13** (loader NGCD 13 · MCU NGCD 00.12 · CPLD 00.03) · [historial completo](CHANGELOG.es.md)
+**Versiones actuales:** menú **1.2** · firmware **NGCD 13** (loader NGCD 13 · MCU NGCD 00.14 · CPLD 00.03) · [historial completo](CHANGELOG.es.md)
 
 > ⚠️ **Requisito:** un **Neo CD SD Loader** (del proyecto NeoCDSDLoader) instalado en la consola. No funciona en la CDZ. Los juegos y la BIOS **no** se incluyen.
 
@@ -115,9 +115,9 @@ El Neo CD SD Loader tiene **tres partes programables**, y un único archivo **`.
 |---|---|---|
 | Archivo | `NSDL0011.WAD` | `NSDLZZZZ.WAD` |
 | Loader | 0.11 (menú de carpetas del SD Loader) | **NGCD 13**: carga el menú NGCD al encender; menú dentro del juego (Cheats y DIPs) |
-| MCU | 00.11 | **NGCD 00.12**: comandos de archivo, *seek*, espacio de la SD |
+| MCU | 00.11 | **NGCD 00.14**: comandos de archivo, *seek*, espacio de la SD |
 | CPLD | 00.03 | 00.03 (el mismo) |
-| Menú | lista de carpetas | **NGCD 1.1** (`.boot/BOOT.ISO`) |
+| Menú | lista de carpetas | **NGCD 1.2** (`.boot/BOOT.ISO`) |
 
 **Por qué importa el MCU nuevo:** con el MCU 00.11, la consola solo sabe "leer el CD" de un juego. Con **NGCD 00.12**, el menú lee y graba archivos en la tarjeta. Eso permite portadas, pantallas y vídeos fuera del `BOOT.ISO` (carpeta `.media`), los paks, las opciones en `.config`, el gestor de partidas, la extracción de la BIOS y la actualización del firmware desde el menú. El menú también funciona con el MCU 00.11, solo que sin esas funciones.
 
@@ -505,4 +505,4 @@ El historial completo del menú, del firmware y de las herramientas está en **[
 
 **El menú, la página y las herramientas: uso personal y gratuito.** No se permite modificar, descompilar, hacer ingeniería inversa, vender (ni entregar junto con un producto vendido) ni usar para entrenar inteligencia artificial. El texto completo está en **[LICENSE.md](LICENSE.md)**.
 
-**El firmware (loader y MCU)** deriva de NeoCDSDLoader y sigue la **GPL-3.0**, con el código fuente en el archivo `NGCD_firmware_source_0013.zip` de cada versión (Releases). Las partes hechas por otras personas y sus licencias están en **[THIRD-PARTY.md](THIRD-PARTY.md)**.
+**El firmware (loader y MCU)** deriva de NeoCDSDLoader y sigue la **GPL-3.0**, con el código fuente en el archivo `NGCD_firmware_source_0013_MCU0014.zip` de cada versión (Releases). Las partes hechas por otras personas y sus licencias están en **[THIRD-PARTY.md](THIRD-PARTY.md)**.

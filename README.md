@@ -8,7 +8,7 @@ Menu (`BOOT.ISO`), firmware (`.WAD`: loader + MCU) and tools for the **Neo CD SD
 
 > **Prefer to do it on the PC, or need to convert games?** Run **`generate_usb.py`** — a **single file** that fixes the discs (`.chd`, `.nrg`, `.img`, `.iso` + mp3, `.zip`/`.7z`), downloads the art, converts covers, screenshots and videos, builds the game texts and copies the menu and the firmware to the card.
 
-**Current versions:** menu **1.1** · firmware **NGCD 13** (loader NGCD 13 · MCU NGCD 00.12 · CPLD 00.03) · [full history](CHANGELOG.md)
+**Current versions:** menu **1.2** · firmware **NGCD 13** (loader NGCD 13 · MCU NGCD 00.14 · CPLD 00.03) · [full history](CHANGELOG.md)
 
 > ⚠️ **Requirement:** a **Neo CD SD Loader** (from the NeoCDSDLoader project) installed in the console. Does not work on the CDZ. Games and BIOS are **not** provided.
 
@@ -115,9 +115,9 @@ The Neo CD SD Loader has **three programmable parts**, and a single **`.WAD`** f
 |---|---|---|
 | File | `NSDL0011.WAD` | `NSDLZZZZ.WAD` |
 | Loader | 0.11 (SD Loader folder menu) | **NGCD 13**: loads the NGCD menu at power-on; in-game menu (Cheats and DIPs) |
-| MCU | 00.11 | **NGCD 00.12**: file commands, *seek*, SD space |
+| MCU | 00.11 | **NGCD 00.14**: file commands, *seek*, SD space |
 | CPLD | 00.03 | 00.03 (the same) |
-| Menu | folder list | **NGCD 1.1** (`.boot/BOOT.ISO`) |
+| Menu | folder list | **NGCD 1.2** (`.boot/BOOT.ISO`) |
 
 **Why the new MCU matters:** with MCU 00.11 the console can only "read the CD" of a game. With **NGCD 00.12** the menu reads and writes files on the card. That is what allows covers, screenshots and videos outside `BOOT.ISO` (the `.media` folder), the packs, the options in `.config`, the save manager, the BIOS dump and firmware updates from the menu. The menu also works with MCU 00.11, just without those features.
 
@@ -505,4 +505,4 @@ The full history of the menu, the firmware and the tools is in **[CHANGELOG.md](
 
 **The menu, the page and the tools: free for personal use.** Modifying, decompiling, reverse engineering, selling (or shipping with a product that is sold) or using to train artificial intelligence is not allowed. The full text is in **[LICENSE.md](LICENSE.md)**.
 
-**The firmware (loader and MCU)** is derived from NeoCDSDLoader and follows the **GPL-3.0**, with the source code in the `NGCD_firmware_source_0013.zip` file of each version (Releases). Parts made by other people and their licenses are in **[THIRD-PARTY.md](THIRD-PARTY.md)**.
+**The firmware (loader and MCU)** is derived from NeoCDSDLoader and follows the **GPL-3.0**, with the source code in the `NGCD_firmware_source_0013_MCU0014.zip` file of each version (Releases). Parts made by other people and their licenses are in **[THIRD-PARTY.md](THIRD-PARTY.md)**.

@@ -4,11 +4,40 @@
 
 Everything that changed in the **menu** (`BOOT.ISO`), the **NGCD firmware** (loader + MCU) and the **tools** (web page and `generate_usb.py`), newest first.
 
+- [Menu — 1.2](#-menu--12)
 - [Menu — 1.1](#-menu--11)
 - [Menu — 1.0](#-menu--10)
 - [Menu — before 1.0 (0.x versions)](#-menu--before-10-0x-versions)
 - [NGCD firmware](#-ngcd-firmware)
 - [Tools (page, generate_usb.py)](#-tools-page-generate_usbpy)
+
+---
+
+## 🚀 Menu (BOOT) — 1.2
+
+*Changes to the menu itself (the `BOOT.ISO`). The new MCU is under [Firmware](#-ngcd-firmware).*
+
+- **New default cover**: a game with no cover shows a dark panel with a gold line and the game's name or initials (AOF3, KOF98), centered, in every view. The CD on a white background is gone.
+- **Jump by letter**: Up/Down go to the previous/next letter in Carousel, Carousel FX, Showcase and Strip; in the List, Left goes back one letter.
+- **Showcase and Strip**: the description scrolls by itself when it does not fit (after about 3 seconds).
+- **About**: shows Menu 1.2.
+
+### ⚡ Improvements
+- **Covers**: next and previous page are instant (the previous and the next page are kept ready).
+- **Carousel and Carousel FX**: the center cover and its neighbor are prepared in advance; they change at once when you move.
+- **Faster saving**: writes only the file that changed (options, favorites or statistics), not all four every time.
+- **Back with B**: leaves the list at once; saving happens on the main screen.
+- **Options**: close straight to the main menu.
+- **Carousel FX**: without the mirror under the cover.
+
+### 🐛 Bug fixes
+- **Reset or error screen when opening Options**: after using the Covers view.
+- **Last game thumbnail**: showed a piece of another cover underneath.
+- **Covers**: the third page came up scrambled.
+- **Carousel**: red border cut on the right side and a black rectangle behind the center cover.
+- **Carousel FX**: the game name stayed on screen for a moment while sliding.
+- **Update WAD**: once installed, it leaves the card root by itself and goes to the .wad folder (the console no longer blinks green at every power-on).
+- **LED**: the colors were swapped.
 
 ---
 
@@ -127,6 +156,15 @@ The development versions, newest first.
 ## 🧩 NGCD firmware
 
 The firmware comes in a `.WAD` with three parts: the **loader** (the console BIOS patch), the **MCU** (the SD Loader microcontroller program) and the **CPLD**. See the explanation in the [README](README.md#-what-is-in-the-firmware-wad-loader-mcu-and-cpld).
+
+### NGCD 13 + MCU 00.14 (loader NGCD 13 · MCU NGCD 00.14 · CPLD 00.03)
+
+**⚙️ MCU NGCD 00.14** — what changed in this release:
+- **Opens files faster**: it remembers the folder in use and no longer walks the card root for every file. Saving the options and reading covers in a row got lighter, mainly on cards with many games.
+
+**🎮 Loader NGCD 13** — no change in 1.2.
+
+**🧩 CPLD 00.03** — no change (the original).
 
 ### NGCD 13 (loader NGCD 13 · MCU NGCD 00.12 · CPLD 00.03)
 

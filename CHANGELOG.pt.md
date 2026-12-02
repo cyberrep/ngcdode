@@ -4,11 +4,40 @@
 
 Tudo o que mudou no **menu** (`BOOT.ISO`), no **firmware NGCD** (loader + MCU) e nas **ferramentas** (página web e `generate_usb.py`), da versão mais nova para a mais antiga.
 
+- [Menu — 1.2](#-menu--12)
 - [Menu — 1.1](#-menu--11)
 - [Menu — 1.0](#-menu--10)
 - [Menu — antes da 1.0 (versões 0.x)](#-menu--antes-da-10-versões-0x)
 - [Firmware NGCD](#-firmware-ngcd)
 - [Ferramentas (página, generate_usb.py)](#-ferramentas-página-generate_usbpy)
+
+---
+
+## 🚀 Menu (BOOT) — 1.2
+
+*As mudanças do próprio menu (o `BOOT.ISO`). O MCU novo está em [Firmware](#-firmware-ngcd).*
+
+- **Capa padrão nova**: o jogo sem capa mostra um painel escuro com uma linha dourada e o nome ou a sigla do jogo (AOF3, KOF98), centralizado, em todas as exibições. Sai o CD em fundo branco.
+- **Pular por letra**: Cima/Baixo vão para a letra anterior/próxima no Carrossel, Carrossel FX, Vitrine e Faixa; na Lista, Esquerda volta uma letra.
+- **Vitrine e Faixa**: a descrição rola sozinha quando não cabe (espera uns 3 segundos).
+- **Sobre**: mostra Menu 1.2.
+
+### ⚡ Melhorias
+- **Capas**: avançar e voltar de página na hora (a página anterior e a seguinte já ficam prontas).
+- **Carrossel e Carrossel FX**: a capa do centro e a vizinha são preparadas antes; trocam na hora ao andar.
+- **Salvar mais rápido**: grava só o arquivo que mudou (opções, favoritos ou estatísticas), e não os quatro sempre.
+- **Voltar com B**: sai da lista na hora; a gravação acontece já na tela principal.
+- **Opções**: fecham direto para o menu principal.
+- **Carrossel FX**: sem o espelho embaixo da capa.
+
+### 🐛 Bugs corrigidos
+- **Reinício ou tela de erro ao abrir as Opções**: depois de usar a exibição Capas.
+- **Capinha do Último jogo**: com um pedaço de outra capa embaixo.
+- **Capas**: a terceira página aparecia embaralhada.
+- **Carrossel**: borda vermelha cortada do lado direito e retângulo preto atrás da capa do centro.
+- **Carrossel FX**: o nome do jogo ficava na tela por um instante ao deslizar.
+- **WAD de atualização**: depois de instalado, sai da raiz sozinho para a pasta .wad (o console não pisca mais verde a cada ligada).
+- **LED**: as cores estavam trocadas.
 
 ---
 
@@ -127,6 +156,15 @@ As versões de desenvolvimento, da mais nova para a mais antiga.
 ## 🧩 Firmware NGCD
 
 O firmware vem num `.WAD` com três partes: o **loader** (o remendo da BIOS do console), o **MCU** (o programa do microcontrolador do SD Loader) e o **CPLD**. Veja a explicação no [README](README.pt.md#-o-que-tem-no-firmware-wad-loader-mcu-e-cpld).
+
+### NGCD 13 + MCU 00.14 (loader NGCD 13 · MCU NGCD 00.14 · CPLD 00.03)
+
+**⚙️ MCU NGCD 00.14** — o que mudou nesta versão:
+- **Abre arquivos mais rápido**: lembra a pasta em uso e não percorre a raiz do cartão a cada arquivo. Salvar as opções e ler capas seguidas ficou mais leve, principalmente em cartões com muitos jogos.
+
+**🎮 Loader NGCD 13** — sem mudança na 1.2.
+
+**🧩 CPLD 00.03** — sem mudança (o original).
 
 ### NGCD 13 (loader NGCD 13 · MCU NGCD 00.12 · CPLD 00.03)
 
