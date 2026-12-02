@@ -4,7 +4,7 @@
 
 Tudo o que mudou no **menu** (`BOOT.ISO`), no **firmware NGCD** (loader + MCU) e nas **ferramentas** (página web e `generate_usb.py`), da versão mais nova para a mais antiga.
 
-- [Menu — 1.2](#-menu--12)
+- [Menu 1.2](#-menu--12)
 - [Menu — 1.1](#-menu--11)
 - [Menu — 1.0](#-menu--10)
 - [Menu — antes da 1.0 (versões 0.x)](#-menu--antes-da-10-versões-0x)
@@ -13,7 +13,7 @@ Tudo o que mudou no **menu** (`BOOT.ISO`), no **firmware NGCD** (loader + MCU) e
 
 ---
 
-## 🚀 Menu (BOOT) — 1.2
+## 🚀 Menu (BOOT) - 1.2
 
 *As mudanças do próprio menu (o `BOOT.ISO`). O MCU novo está em [Firmware](#-firmware-ngcd).*
 
@@ -159,12 +159,12 @@ O firmware vem num `.WAD` com três partes: o **loader** (o remendo da BIOS do c
 
 ### NGCD 13 + MCU 00.14 (loader NGCD 13 · MCU NGCD 00.14 · CPLD 00.03)
 
-**⚙️ MCU NGCD 00.14** — o que mudou nesta versão:
+**⚙️ MCU NGCD 00.14**, o que mudou nesta versão:
 - **Abre arquivos mais rápido**: lembra a pasta em uso e não percorre a raiz do cartão a cada arquivo. Salvar as opções e ler capas seguidas ficou mais leve, principalmente em cartões com muitos jogos.
 
-**🎮 Loader NGCD 13** — sem mudança na 1.2.
+**🎮 Loader NGCD 13**: sem mudança na 1.2.
 
-**🧩 CPLD 00.03** — sem mudança (o original).
+**🧩 CPLD 00.03**: sem mudança (o original).
 
 ### NGCD 13 (loader NGCD 13 · MCU NGCD 00.12 · CPLD 00.03)
 

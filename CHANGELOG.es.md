@@ -4,7 +4,7 @@
 
 Todo lo que cambió en el **menú** (`BOOT.ISO`), en el **firmware NGCD** (loader + MCU) y en las **herramientas** (página web y `generate_usb.py`), de la versión más nueva a la más antigua.
 
-- [Menú — 1.2](#-menú--12)
+- [Menú 1.2](#-menú--12)
 - [Menú — 1.1](#-menú--11)
 - [Menú — 1.0](#-menú--10)
 - [Menú — antes de la 1.0 (versiones 0.x)](#-menú--antes-de-la-10-versiones-0x)
@@ -13,7 +13,7 @@ Todo lo que cambió en el **menú** (`BOOT.ISO`), en el **firmware NGCD** (loade
 
 ---
 
-## 🚀 Menú (BOOT) — 1.2
+## 🚀 Menú (BOOT) - 1.2
 
 *Los cambios del propio menú (el `BOOT.ISO`). El MCU nuevo está en [Firmware](#-firmware-ngcd).*
 
@@ -159,12 +159,12 @@ El firmware viene en un `.WAD` con tres partes: el **loader** (el parche de la B
 
 ### NGCD 13 + MCU 00.14 (loader NGCD 13 · MCU NGCD 00.14 · CPLD 00.03)
 
-**⚙️ MCU NGCD 00.14** — lo que cambió en esta versión:
+**⚙️ MCU NGCD 00.14**, lo que cambió en esta versión:
 - **Abre archivos más rápido**: recuerda la carpeta en uso y no recorre la raíz de la tarjeta en cada archivo. Guardar las opciones y leer portadas seguidas es más ligero, sobre todo en tarjetas con muchos juegos.
 
-**🎮 Loader NGCD 13** — sin cambio en la 1.2.
+**🎮 Loader NGCD 13**: sin cambio en la 1.2.
 
-**🧩 CPLD 00.03** — sin cambio (el original).
+**🧩 CPLD 00.03**: sin cambio (el original).
 
 ### NGCD 13 (loader NGCD 13 · MCU NGCD 00.12 · CPLD 00.03)
 
