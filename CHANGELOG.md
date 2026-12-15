@@ -4,12 +4,38 @@
 
 Everything that changed in the **menu** (`BOOT.ISO`), the **NGCD firmware** (loader + MCU) and the **tools** (web page and `generate_usb.py`), newest first.
 
-- [Menu 1.2](#-menu--12)
+- [Menu 1.3](#-menu-boot---13)
+- [Menu 1.2](#-menu-boot---12)
 - [Menu — 1.1](#-menu--11)
 - [Menu — 1.0](#-menu--10)
 - [Menu — before 1.0 (0.x versions)](#-menu--before-10-0x-versions)
 - [NGCD firmware](#-ngcd-firmware)
 - [Tools (page, generate_usb.py)](#-tools-page-generate_usbpy)
+
+---
+
+## 🚀 Menu (BOOT) - 1.3
+
+*Changes to the menu itself (the `BOOT.ISO`). The new loader and MCU are under [Firmware](#-ngcd-firmware).*
+
+- **Single .ngcd folder**: everything the menu uses lives in one folder on the card (.ngcd): menu, options, covers, saves, DIPs, BIOS and WADs. At power-on the menu moves the old folders there by itself. Only the games stay in the root.
+- **Saves on the card in .ngcd/saves**: the storage manager and the memory backup write there. The .SAV files in the root move there by themselves.
+- **Setup assistant**: the first time (and once for those who update) it picks language, game view, music, sound effects and background. Also in Options > General.
+- **Device test in plain language**: one line per topic in green, yellow or red, and what to do. C shows the details.
+- **Controller test with both controllers**: numbers 1 and 2 under the controller: 1 lights up white, 2 lights up black.
+- **Almost-full card warning**: below 100 MB free, at power-on and in the Device test.
+- **SD Loader information**: shows the menu version and the card space in one line (free / total).
+- **About**: shows Menu 1.3.
+
+### ⚡ Improvements
+- **Safe saving**: options, favorites, recent and statistics are written to a temporary file and swapped only at the end. If power goes out in the middle, the old file stays (needs MCU 00.15).
+- **Everything is text**: the buttons at the bottom, the windows and the main screen names are no longer images. Translations live in a separate file, which prepares other languages.
+- **Page and generate_usb.py**: write everything to .ngcd and move the card's old folders there.
+
+### 🐛 Bug fixes
+- **Saved list on an almost-full card**: was not written (ngcdgames.tmp was left behind) and the menu hitched. Now the menu waits for the SD Loader to finish.
+- **Cover, screenshot or video missing from the card**: the menu froze when the list said the file existed and it was not on the card.
+- **Free space below 1 GB**: was rounded wrong (204 MB as 0.1 GB). Now it shows in MB.
 
 ---
 
@@ -156,6 +182,21 @@ The development versions, newest first.
 ## 🧩 NGCD firmware
 
 The firmware comes in a `.WAD` with three parts: the **loader** (the console BIOS patch), the **MCU** (the SD Loader microcontroller program) and the **CPLD**. See the explanation in the [README](README.md#-what-is-in-the-firmware-wad-loader-mcu-and-cpld).
+
+### NGCD 14 + MCU 00.15 (loader NGCD 14 · MCU NGCD 00.15 · CPLD 00.03)
+
+**🎮 Loader NGCD 14**, what changed:
+- Looks for the menu in **`.ngcd/boot`** (and still in `.boot` and `_BOOT`, for old cards).
+- Per-game DIPs go to **`.ngcd/dips`**.
+
+**⚙️ MCU NGCD 00.15**, what changed:
+- Recognizes the menu in `.ngcd/boot`.
+- Refreshes the game list after a folder is moved or deleted.
+- Swapping one file for another in the same folder is fast (this is what the menu's safe saving uses).
+
+**🧩 CPLD 00.03**: no change (the original).
+
+With the old firmware (loader 13 / MCU 00.14) menu 1.3 works: it moves config, media, ROMs and WADs to `.ngcd`; the menu and the DIPs stay in `.boot` and `.dips` until you update.
 
 ### NGCD 13 + MCU 00.14 (loader NGCD 13 · MCU NGCD 00.14 · CPLD 00.03)
 

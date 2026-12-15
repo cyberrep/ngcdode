@@ -8,7 +8,7 @@ Menu (`BOOT.ISO`), firmware (`.WAD`: loader + MCU) and tools for the **Neo CD SD
 
 > **Prefer to do it on the PC, or need to convert games?** Run **`generate_usb.py`** — a **single file** that fixes the discs (`.chd`, `.nrg`, `.img`, `.iso` + mp3, `.zip`/`.7z`), downloads the art, converts covers, screenshots and videos, builds the game texts and copies the menu and the firmware to the card.
 
-**Current versions:** menu **1.2** · firmware **NGCD 13** (loader NGCD 13 · MCU NGCD 00.14 · CPLD 00.03) · [full history](CHANGELOG.md)
+**Current versions:** menu **1.3** · firmware **NGCD 14** (loader NGCD 14 · MCU NGCD 00.15 · CPLD 00.03) · [full history](CHANGELOG.md)
 
 > ⚠️ **Requirement:** a **Neo CD SD Loader** (from the NeoCDSDLoader project) installed in the console. Does not work on the CDZ. Games and BIOS are **not** provided.
 
@@ -82,7 +82,7 @@ Menu (`BOOT.ISO`), firmware (`.WAD`: loader + MCU) and tools for the **Neo CD SD
 
 ## 🎨 Your way
 
-The menu is **fully customizable**, and everything is saved to the card automatically (`.config/ngcdconfig.ode`, a text file you can open in Notepad).
+The menu is **fully customizable**, and everything is saved to the card automatically (`.ngcd/config/ngcdconfig.ode`, a text file you can open in Notepad).
 
 | What you choose | Options |
 |---|---|
@@ -114,12 +114,12 @@ The Neo CD SD Loader has **three programmable parts**, and a single **`.WAD`** f
 | | NeoCDSDLoader original | NGCD ODE |
 |---|---|---|
 | File | `NSDL0011.WAD` | `NSDLZZZZ.WAD` |
-| Loader | 0.11 (SD Loader folder menu) | **NGCD 13**: loads the NGCD menu at power-on; in-game menu (Cheats and DIPs) |
-| MCU | 00.11 | **NGCD 00.14**: file commands, *seek*, SD space |
+| Loader | 0.11 (SD Loader folder menu) | **NGCD 14**: loads the NGCD menu at power-on; in-game menu (Cheats and DIPs) |
+| MCU | 00.11 | **NGCD 00.15**: file commands, *seek*, SD space |
 | CPLD | 00.03 | 00.03 (the same) |
-| Menu | folder list | **NGCD 1.2** (`.boot/BOOT.ISO`) |
+| Menu | folder list | **NGCD 1.3** (`.ngcd/boot/BOOT.ISO`) |
 
-**Why the new MCU matters:** with MCU 00.11 the console can only "read the CD" of a game. With **NGCD 00.12** the menu reads and writes files on the card. That is what allows covers, screenshots and videos outside `BOOT.ISO` (the `.media` folder), the packs, the options in `.config`, the save manager, the BIOS dump and firmware updates from the menu. The menu also works with MCU 00.11, just without those features.
+**Why the new MCU matters:** with MCU 00.11 the console can only "read the CD" of a game. With **NGCD 00.12** the menu reads and writes files on the card. That is what allows covers, screenshots and videos outside `BOOT.ISO` (the `.ngcd/media` folder), the packs, the options in `.ngcd/config`, the save manager, the BIOS dump and firmware updates from the menu. The menu also works with MCU 00.11, just without those features.
 
 The menu shows it all in *Options → SD Loader device → SD Loader info*: the loader, the MCU, the CPLD and the SD Loader serial number.
 
@@ -129,14 +129,14 @@ The menu shows it all in *Options → SD Loader device → SD Loader info*: the 
 
 1. **Format the SD card as FAT32.** File and folder names must be ASCII only (no accents).
 2. **Write the card with the [page](https://cyberrep.github.io/ngcdode/)** (or with `generate_usb.py`). It copies:
-   - the menu to `.boot/BOOT.ISO`;
+   - the menu to `.ngcd/boot/BOOT.ISO`;
    - the **`NSDLZZZZ.WAD`** firmware to the **root** of the card;
-   - your games' covers, screenshots and texts to `.media` and `.config`.
-3. **Leave only one `.WAD` in the root.** The SD Loader uses the first one it finds. Others can stay in the `.wad` folder.
+   - your games' covers, screenshots and texts to `.ngcd/media` and `.ngcd/config`.
+3. **Leave only one `.WAD` in the root.** The SD Loader uses the first one it finds. Others can stay in the `.ngcd/wad` folder.
 4. **Turn the console on.** The SD Loader detects the new firmware and writes it by itself: the **blue LED** blinks while writing (about 1 minute, **do not turn off or remove the card**), then **green, green, green** and the console restarts with the NGCD menu.
 5. **If it does not write by itself:** power on **holding A, B, C or D** to open the original SD Loader menu and choose **C → Update firmware**. It writes the `.WAD` from the root.
 
-Once installed, the menu keeps the `.WAD` in the **`.wad`** folder (backup) and removes it from the root, so the SD Loader does not rewrite it at every power-on. Later updates are done from the menu itself: *Options → SD Loader device → Firmware → Update the loader*, which lists the `.WAD` files in the root and in the `.wad` folder for you to pick.
+Once installed, the menu keeps the `.WAD` in the **`.ngcd/wad`** folder (backup) and removes it from the root, so the SD Loader does not rewrite it at every power-on. Later updates are done from the menu itself: *Options → SD Loader device → Firmware → Update the loader*, which lists the `.WAD` files in the root and in the `.ngcd/wad` folder for you to pick.
 
 **To go back to the original firmware:** leave only the official `NSDL0011.WAD` in the root and update the same way.
 
@@ -149,10 +149,10 @@ If something goes wrong (card without the menu, menu deleted, update cut in half
 | Situation | What to do |
 |---|---|
 | **Power on holding A, B, C or D** | Opens the **original SD Loader menu** (folder list) directly, without the NGCD menu. There, **C → Update firmware** writes the `.WAD` from the root. |
-| **Warning screen** (the card has no `.boot` folder) | **A** = original SD Loader menu · **C** = update from the root `.WAD`. |
+| **Warning screen** (the card has no `.ngcd/boot` folder) | **A** = original SD Loader menu · **C** = update from the root `.WAD`. |
 | **LED red, red, red** | There is no valid firmware in the SD Loader. **DFU** mode (USB) stays on for rescue from a computer. |
 
-The NGCD menu is loaded from the card's `.boot` folder. Write the card again with the page and it comes back.
+The NGCD menu is loaded from the card's `.ngcd/boot` folder. Write the card again with the page and it comes back.
 
 ---
 
@@ -248,7 +248,7 @@ A game without a cover shows the default cover (the Neo Geo CD disc, with rounde
 - **Favorites**: **C** marks and unmarks, with the star animation and sound.
 - **Recents**: the last games played.
 - **Stats**: most-played ranking, with the total plays.
-- Everything is kept on the card, in `.config/` (`ngcdfavs.ode`, `ngcdrecent.ode`, `ngcdstats.ode`).
+- Everything is kept on the card, in `.ngcd/config/` (`ngcdfavs.ode`, `ngcdrecent.ode`, `ngcdstats.ode`).
 
 ### 🔎 Filter
 
@@ -258,7 +258,7 @@ A game without a cover shows the default cover (the Neo Geo CD disc, with rounde
 
 ## ⚙ Options — the whole menu
 
-Click each section to open it. Everything is saved to the card automatically (`.config/ngcdconfig.ode`).
+Click each section to open it. Everything is saved to the card automatically (`.ngcd/config/ngcdconfig.ode`).
 
 <details>
 <summary><b>🎨 Appearance</b></summary>
@@ -335,7 +335,7 @@ On the console this section is an accordion: open one group at a time.
 
 | Item | What it does |
 |---|---|
-| **Storage manager** | Two tabs, **Console** (the save memory) and **SD card** (`.saves`). Copies one save or all of them from one side to the other, restores and deletes. |
+| **Storage manager** | Two tabs, **Console** (the save memory) and **SD card** (`.ngcd/saves`). Copies one save or all of them from one side to the other, restores and deletes. |
 | **Back up the memory** | Writes the console's whole save memory to the card. |
 | **Restore memory backup** | Brings a backup back, with checksum verification. |
 
@@ -353,7 +353,7 @@ On the console this section is an accordion: open one group at a time.
 | | CD timing meter | Shows how long the last card read took. |
 | LED | Idle LED · Loading LED | The SD Loader LED colours. [See the LEDs](#-leds). |
 | Advanced | Developer mode · Debug DIPs | For those who develop or test games. |
-| Firmware | Update the loader | Lists the `.WAD` files in the root and the `.wad` folder and writes the chosen one. |
+| Firmware | Update the loader | Lists the `.WAD` files in the root and the `.ngcd/wad` folder and writes the chosen one. |
 
 </details>
 
@@ -365,7 +365,7 @@ On the console this section is an accordion: open one group at a time.
 | **Console info** | Model (Front Loader or Top Loader), factory region and memory. |
 | **Controller test** | The controller picture lights up the pressed buttons. |
 | **Picture adjustment** | Test screens to set up the TV. |
-| **Dump ROM** | Copies your console BIOS to the card (`.roms/`, e.g. `frontload_japao.bin`). |
+| **Dump ROM** | Copies your console BIOS to the card (`.ngcd/roms/`, e.g. `frontload_japao.bin`). |
 
 </details>
 
@@ -385,7 +385,7 @@ On the console this section is an accordion: open one group at a time.
 
 ## 🎬 Media: covers, screenshots and video
 
-The page and the generator prepare everything and write it to the card's **`.media`** folder, under the game name.
+The page and the generator prepare everything and write it to the card's **`.ngcd/media`** folder, under the game name.
 
 | What | Size | Where it shows |
 |---|---|---|
@@ -397,9 +397,9 @@ The page and the generator prepare everything and write it to the card's **`.med
 | Screenshot | 96 × 72 | List, Strip, game sheet |
 | Video (`.ngv`) | 96 × 72, 12 frames/s, 15 s | List |
 
-**Cover and screenshot format** (on the page, *Media → Card*): **PAK** (default) puts all the covers in `.media/covers/cover.pak` and the screenshots in `.media/screenshots/screenshots.pak`. The menu opens the pack once and goes straight to the image, instead of looking for each file in a folder with hundreds of them. **Individual** writes one file per image. When you switch formats, the page converts what is already on the card.
+**Cover and screenshot format** (on the page, *Media → Card*): **PAK** (default) puts all the covers in `.ngcd/media/covers/cover.pak` and the screenshots in `.ngcd/media/screenshots/screenshots.pak`. The menu opens the pack once and goes straight to the image, instead of looking for each file in a folder with hundreds of them. **Individual** writes one file per image. When you switch formats, the page converts what is already on the card.
 
-**Game texts:** `.config/ngcdgamelist.ode` has the official title, year, country, genre, developer, publisher and description of each game, as text (one line per game). The description is read when it is shown.
+**Game texts:** `.ngcd/config/ngcdgamelist.ode` has the official title, year, country, genre, developer, publisher and description of each game, as text (one line per game). The description is read when it is shown.
 
 ---
 
@@ -431,15 +431,17 @@ The SD Loader reads **one `.cue` per folder**, with the data track in `MODE1/204
 ## 📂 What the SD card looks like
 
 ```
-NSDLZZZZ.WAD             the firmware (only when installing; then it moves to .wad)
+NSDLZZZZ.WAD             the firmware (only when installing; then it moves to .ngcd/wad)
 King of Fighters 96/     one game per folder: the .cue and its files
 Metal Slug/
-.boot/                   the menu (BOOT.ISO and BOOT.CUE)
-.media/                  covers, screenshots and videos (covers/cover.pak, screenshots/screenshots.pak, videos/)
-.config/                 options, favorites, recents, stats and the game list (ngcd*.ode)
-.saves/                  saves copied from the console and memory backups
-.wad/                    firmwares already installed (backup)
-.roms/                   the BIOS dumped from the console
+.ngcd/                   everything the menu uses, in one folder:
+  boot/                  the menu (BOOT.ISO and BOOT.CUE)
+  config/                options, favorites, recents, stats and the game list (ngcd*.ode)
+  media/                 covers, screenshots and videos (covers/cover.pak, screenshots/screenshots.pak, videos/)
+  saves/                 saves copied from the console and memory backups
+  dips/                  per-game DIPs (in-game menu)
+  wad/                   firmwares already installed (backup)
+  roms/                  the BIOS dumped from the console
 ```
 
 ## 📦 What is in this repository
@@ -505,4 +507,4 @@ The full history of the menu, the firmware and the tools is in **[CHANGELOG.md](
 
 **The menu, the page and the tools: free for personal use.** Modifying, decompiling, reverse engineering, selling (or shipping with a product that is sold) or using to train artificial intelligence is not allowed. The full text is in **[LICENSE.md](LICENSE.md)**.
 
-**The firmware (loader and MCU)** is derived from NeoCDSDLoader and follows the **GPL-3.0**, with the source code in the `NGCD_firmware_source_0013_MCU0014.zip` file of each version (Releases). Parts made by other people and their licenses are in **[THIRD-PARTY.md](THIRD-PARTY.md)**.
+**The firmware (loader and MCU)** is derived from NeoCDSDLoader and follows the **GPL-3.0**, with the source code in the `NGCD_firmware_source_0014_MCU0015.zip` file of each version (Releases). Parts made by other people and their licenses are in **[THIRD-PARTY.md](THIRD-PARTY.md)**.
