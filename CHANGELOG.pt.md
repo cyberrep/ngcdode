@@ -186,7 +186,7 @@ O firmware vem num `.WAD` com três partes: o **loader** (o remendo da BIOS do c
 ### NGCD 14 + MCU 00.15 (loader NGCD 14 · MCU NGCD 00.15 · CPLD 00.03)
 
 **🎮 Loader NGCD 14**, o que mudou:
-- Procura o menu em **`.ngcd/boot`** (e ainda em `.boot` e `_BOOT`, para cartões antigos).
+- Procura o menu em **`.ngcd/boot`** (cartões antigos continuam funcionando).
 - Os DIPs por jogo ficam em **`.ngcd/dips`**.
 
 **⚙️ MCU NGCD 00.15**, o que mudou:
@@ -196,7 +196,7 @@ O firmware vem num `.WAD` com três partes: o **loader** (o remendo da BIOS do c
 
 **🧩 CPLD 00.03**: sem mudança (o original).
 
-Com o firmware antigo (loader 13 / MCU 00.14) o menu 1.3 funciona: leva config, mídias, ROMs e WADs para `.ngcd`; o menu e os DIPs ficam em `.boot` e `.dips` até atualizar.
+Com o firmware antigo (loader 13 / MCU 00.14) o menu 1.3 funciona: leva opções, mídias, ROMs, WADs e saves para `.ngcd`; o menu e os DIPs vão para `.ngcd` depois de atualizar o firmware.
 
 ### NGCD 13 + MCU 00.14 (loader NGCD 13 · MCU NGCD 00.14 · CPLD 00.03)
 
