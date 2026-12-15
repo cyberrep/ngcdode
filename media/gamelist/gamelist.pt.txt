@@ -1462,3 +1462,33 @@ Publisher=Neo Conception International
 Genre=Puzzle
 Region=WORLD
 Description=Quebra-cabeça com tema de piratas lançado em 2011 para o Neo Geo CD. Usa pouco do protótipo original da FACE, mostrado em 1994 e nunca lançado.
+
+[Cadillacs and Dinosaurs]
+[Cadillacs and Dinosaurs (World) (Port)]
+[Cadillacs Kyouryuu Shinseiki]
+Year=2026
+Developer=Teo Tormo
+Publisher=Capcom
+Genre=Ação
+Region=WORLD
+Description=Conversão homebrew para Neo Geo do beat 'em up de fliperama da Capcom de 1993, baseado nos quadrinhos Xenozoic Tales e que nunca tinha saído em casa. Jack Tenrac e os amigos enfrentam caçadores de dinossauros e bandidos, sozinhos ou em dupla, com seleção de fases.
+
+[Final Fight]
+[Final Fight (World) (Port)]
+Year=2026
+Developer=Teo Tormo
+Publisher=Capcom
+Genre=Ação
+Region=WORLD
+Description=Conversão homebrew para Neo Geo do clássico beat 'em up de fliperama da Capcom, feita direto do código do CPS-1. Cody, Guy e Haggar atravessam Metro City enfrentando a gangue Mad Gear para resgatar Jessica, sozinhos ou em dupla.
+
+[Street Fighter II Champion Edition]
+[Street Fighter II Champion Edition (World) (Port)]
+[Street Fighter II' - Champion Edition]
+[Street Fighter II Hyper Fighting]
+Year=2026
+Developer=Teo Tormo
+Publisher=Capcom
+Genre=Luta
+Region=WORLD
+Description=Conversão homebrew para Neo Geo CD do Street Fighter II da Capcom, com duas versões no mesmo disco: Champion Edition, com os quatro chefes jogáveis e lutas entre o mesmo personagem, e Hyper Fighting, mais rápida e com golpes novos.
