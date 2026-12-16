@@ -4,6 +4,7 @@
 
 Todo lo que cambió en el **menú** (`BOOT.ISO`), en el **firmware NGCD** (loader + MCU) y en las **herramientas** (página web y `generate_usb.py`), de la versión más nueva a la más antigua.
 
+- [Menú 1.3.1](#-menú-boot---131)
 - [Menú 1.3](#-menú-boot---13)
 - [Menú 1.2](#-menú-boot---12)
 - [Menú — 1.1](#-menú--11)
@@ -11,6 +12,26 @@ Todo lo que cambió en el **menú** (`BOOT.ISO`), en el **firmware NGCD** (loade
 - [Menú — antes de la 1.0 (versiones 0.x)](#-menú--antes-de-la-10-versiones-0x)
 - [Firmware NGCD](#-firmware-ngcd)
 - [Herramientas (página, generate_usb.py)](#-herramientas-página-generate_usbpy)
+
+---
+
+## 🚀 Menú (BOOT) - 1.3.1
+
+*Correcciones del menú, la página y generate_usb.py. El firmware es el mismo de la 1.3.*
+
+- **Portadas: cambio de página**: la página anterior ya no aparece con los colores cambiados, y el cambio ya no tiene ruido. Las portadas cambian de 2 en 2.
+- **Portadas: Favoritos**: al quitar un juego de Favoritos, las páginas siguientes ya no muestran portadas de la lista antigua.
+- **Menú en español o inglés**: un vídeo de vista previa grande podía borrar los textos del idioma. Corregido.
+- **Acerca de**: muestra Menú 1.3.1.
+
+### 🌐 Página y generate_usb.py
+- **Todo en .ngcd**: el menú va siempre a .ngcd/boot (antes la página podía crear la carpeta .boot en la raíz). Las carpetas antiguas de la raíz (.boot, .config, .media, .wad, .roms, _BOOT) pasan a .ngcd al grabar. Las opciones van siempre a .ngcd/config. En la raíz quedan solo los juegos y el .WAD.
+- **generate_usb.py**: las listas missing_*.txt quedan en .ngcd cuando la carpeta de medios es la propia tarjeta.
+- **Textos de juegos nuevos**: Cadillacs and Dinosaurs, Final Fight y Street Fighter II Champion Edition (ports de Teo Tormo).
+- **Aviso del firmware**: instala el firmware NGCD solo con el SD Loader ya en el firmware oficial 0.11 (MCU 00.11, CPLD 00.03).
+
+### 🧩 Firmware
+- **Sin cambios**: loader NGCD 14, MCU NGCD 00.15, CPLD 00.03 (los mismos de la 1.3).
 
 ---
 

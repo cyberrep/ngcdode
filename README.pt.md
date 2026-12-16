@@ -8,7 +8,7 @@ Menu (`BOOT.ISO`), firmware (`.WAD`: loader + MCU) e ferramentas para o **Neo CD
 
 > **Prefere fazer no PC, ou precisa converter jogos?** Rode o **`generate_usb.py`** — um **único arquivo** que acerta os discos (`.chd`, `.nrg`, `.img`, `.iso` + mp3, `.zip`/`.7z`), baixa a arte, converte capas, telas e vídeos, monta os textos dos jogos e copia o menu e o firmware para o cartão.
 
-**Versões atuais:** menu **1.3** · firmware **NGCD 14** (loader NGCD 14 · MCU NGCD 00.15 · CPLD 00.03) · [histórico completo](CHANGELOG.pt.md)
+**Versões atuais:** menu **1.3.1** · firmware **NGCD 14** (loader NGCD 14 · MCU NGCD 00.15 · CPLD 00.03) · [histórico completo](CHANGELOG.pt.md)
 
 > ⚠️ **Requisito:** um **Neo CD SD Loader** (do projeto NeoCDSDLoader) instalado no console. Não funciona no CDZ. Jogos e BIOS **não** são fornecidos.
 
@@ -115,7 +115,7 @@ O Neo CD SD Loader tem **três partes programáveis**, e um único arquivo **`.W
 | Loader | 0.11 (menu de pastas do SD Loader) | **NGCD 14**: carrega o menu NGCD ao ligar; menu dentro do jogo (Cheats e DIPs) |
 | MCU | 00.11 | **NGCD 00.15**: comandos de arquivo, *seek*, espaço do SD |
 | CPLD | 00.03 | 00.03 (o mesmo) |
-| Menu | lista de pastas | **NGCD 1.3** (`.ngcd/boot/BOOT.ISO`) |
+| Menu | lista de pastas | **NGCD 1.3.1** (`.ngcd/boot/BOOT.ISO`) |
 
 **Por que o MCU novo importa:** com o MCU 00.11, o console só sabe "ler o CD" de um jogo. Com o **NGCD 00.12**, o menu lê e grava arquivos no cartão. É isso que permite capas, telas e vídeos fora do `BOOT.ISO` (pasta `.ngcd/media`), os paks, as opções em `.ngcd/config`, o gerenciador de saves, a extração da BIOS e a atualização do firmware pelo menu. O menu também funciona com o MCU 00.11, só que sem esses recursos.
 
@@ -124,6 +124,14 @@ O menu mostra tudo em *Opções → Dispositivo SD Loader → Informações do S
 ---
 
 ## 🔌 Primeira instalação (como gravar a 1ª atualização)
+
+### ⚠️ Antes de instalar: firmware oficial 0.11
+
+O SD Loader precisa estar no **firmware oficial 0.11** do NeoCDSDLoader antes de instalar o NGCD: **MENU 0.11 · MCU 00.11 · CPLD 00.03** (confira no *About* do menu do SD Loader). Com um firmware mais antigo, o MCU pode ficar velho e o loader novo mostra um erro como `Error code: 00-0200-0702 ... M0009 U0000` (o `U` é a versão do MCU; `U0000` ou `UFFFF` = MCU antigo ou sem resposta).
+
+**Para chegar no 0.11:** deixe na raiz só o `NSDL0011.WAD` oficial **com o nome trocado para `NSDLZZZZ.WAD`**, ligue e espere terminar (LED azul e depois verde, verde, verde). Só com esse nome a placa regrava o MCU; com o nome normal ela atualiza só o loader e o CPLD. Confira MCU 00.11 no *About*, tire esse WAD da raiz e só então siga os passos abaixo.
+
+**Se o MCU não muda nem assim:** a placa pode ter um programa de partida antigo, e o MCU tem que ser gravado pelo USB (veja o README do NeoCDSDLoader).
 
 1. **Formate o cartão SD em FAT32.** Os nomes de arquivo e de pasta devem ser só ASCII (sem acentos).
 2. **Grave o cartão pela [página](https://cyberrep.github.io/ngcdode/)** (ou pelo `generate_usb.py`). Ela copia:
