@@ -3,7 +3,7 @@
 <datafile>
 	<header>
 		<name>SNK - Neo Geo CD</name>
-		<description>SNK - Neo Geo CD - Discs (138) (2026-05-06 12-21-03)</description>
+		<description>SNK - Neo Geo CD - Discs (140) (2026-05-06 12-21-03)</description>
 		<version>2026-05-06 12-21-03</version>
 		<date>2026-05-06 12-21-03</date>
 		<author>redump.org</author>
@@ -4111,5 +4111,59 @@
 		<description>Zupapa (World) (Conversion)</description>
 		<rom name="Zupapa.cue" size="74" crc="c78a8612" md5="c49bf2ff2b2660d37770b79b2512e3a4" sha1="1ac63a3333d4dc078eee67ebf65adc174eb37f70"/>
 		<rom name="Zupapa.iso" size="6852608" crc="69df4343" md5="9b856a9ae01e4c1ed082fa548acf32a7" sha1="a00daddb8f428ead4400e8a6830d3a0b3f9c7dd1"/>
+	</game>
+	<game name="Robocop (World) (Port)">
+		<category>Games</category>
+		<description>Robocop (World) (Port)</description>
+		<rom name="robocop.cue" size="1256" crc="7b1f2fe5" md5="2e9a967b489b1df743b7ae240ae8f22a" sha1="db7f13d530671ff6fccd5b0482a98067a9f75dec"/>
+		<rom name="track01.bin" size="3650304" crc="9c61e8b9" md5="eac143e4d3ababbe2de53758f87bef2c" sha1="23b77610ec1d0eddff531221561594953eabe048"/>
+		<rom name="track02.bin" size="19192320" crc="dd7e8122" md5="96a3b1e1113db4f46c445d53ad5f7bbc" sha1="390b2b6d21ba4b151055ee4e82913d3c681a9800"/>
+		<rom name="track03.bin" size="20356560" crc="9e5ee107" md5="a07147e2ded1a2f01c90720e7292d34a" sha1="82300acffe964eeec092a8b321e1d642fce20843"/>
+		<rom name="track04.bin" size="15770160" crc="a13f1609" md5="0830c60d03cbee801ba33fac98ae9b90" sha1="21c3440223d30e896134098417524683fba2efdf"/>
+		<rom name="track05.bin" size="15774864" crc="75f998a3" md5="472de77e656dd87b8a2b1936887bee0d" sha1="3b94d46ec3a173bd5ea9950aef4e1bef5426db07"/>
+		<rom name="track06.bin" size="20450640" crc="2834f7da" md5="bff74c3294889be9ff541ad5dbe606e0" sha1="c3fac11e0d13a177352736c8e14ec2130f8430ea"/>
+		<rom name="track07.bin" size="15894816" crc="c16628ab" md5="920263cbbd89067149005b427cd26868" sha1="95a112c80f0e2b15ccd62743bbea5b1ab23e1368"/>
+		<rom name="track08.bin" size="19625088" crc="98ca17d0" md5="c5950a7f20056ba534d8425b209e70e5" sha1="515c3604c8ea67758f21c28efcce35d850d9f6ad"/>
+		<rom name="track09.bin" size="19660368" crc="1cc738ea" md5="8b6182bc354fc4dc713ed44cae76ba23" sha1="309c83c3c5134aad0e8003e6c31b39bc1b6b60f0"/>
+		<rom name="track10.bin" size="14942256" crc="fb0004d3" md5="329717f9995c49641de6ff18c643fac9" sha1="e0a71a893c68edcd422ec559f3354437daa57344"/>
+		<rom name="track11.bin" size="7394688" crc="9c155572" md5="ffe20f45811830e50b5abe27393aaf26" sha1="9df5f04940fd4a1e880e3359a430b1a02657da02"/>
+		<rom name="track12.bin" size="1361808" crc="34845fd8" md5="c32d1189a6cc2a928b481fac30e9538b" sha1="4f2e4eb73054dddecd5a12862cc4d0d30bbffd83"/>
+		<rom name="track13.bin" size="1058400" crc="a5b97a7a" md5="ee56700ea7ee2d1b73a933df972fc7f3" sha1="65a45b1abd0c843ad053d64a44913eb0601fba27"/>
+		<rom name="track14.bin" size="20405952" crc="28498c84" md5="80ecfd460c4fee818ac7b34eb36e73e3" sha1="d2fb7b6a2846ba81c8bda88cd996811d480603be"/>
+	</game>
+	<game name="The King Of Dragons (World) (Port)">
+		<category>Games</category>
+		<description>The King Of Dragons (World) (Port)</description>
+		<rom name="kingofdragons.cue" size="2712" crc="4d20bc81" md5="0456892d085ac48a0af1d3fca6a151ad" sha1="2a647477384233ee2f7da1989e8a09dc812e80f7"/>
+		<rom name="track01.bin" size="7846272" crc="654240d8" md5="2aaed026fae1fb57b6c1226407ac2693" sha1="b6310a4dbcad047279d19ce6c59150c46e991495"/>
+		<rom name="track02.bin" size="16640400" crc="b42c1a7c" md5="aac30069191222150bb4d2d55c7fa6cd" sha1="4f2d9b5e3e933876ddc7653142c21bcfb522bd17"/>
+		<rom name="track03.bin" size="16374624" crc="66a14639" md5="8c3b5859801d045dcddee72778f31667" sha1="75f16940680a6ee03c6af8f7fd446c54f9d65895"/>
+		<rom name="track04.bin" size="20269536" crc="97dd327e" md5="55fd2d5fa113ca3a582e2868f064cc06" sha1="61779107005c53feaaefc5672661f8ff78f6459c"/>
+		<rom name="track05.bin" size="24117408" crc="a85045df" md5="80ec7880578217c5c8137b5e646e6b2d" sha1="8dd2dd483a8c2be6803fc8e55457b3159ae49236"/>
+		<rom name="track06.bin" size="19411056" crc="fc666005" md5="5583ca2915cecd1f8e03823fb70f7cca" sha1="f0fb9c696190940d42f3854f2d51fa24b5260255"/>
+		<rom name="track07.bin" size="19592160" crc="807c792c" md5="a1e3b17d0167de435b901035d421b844" sha1="276d3d990f15cb9fd615e95e8be818568ce55d40"/>
+		<rom name="track08.bin" size="28341600" crc="46b14337" md5="96ae1e7dccb929838d78dea4b30d3b2d" sha1="48ba3907e354800eb68378ac13508b3d4af9d5ab"/>
+		<rom name="track09.bin" size="23148384" crc="dd1bac99" md5="9b159c234f8dc2ca75d7fde53c6f32c9" sha1="d78d76516de0eb31ad98667889fd41e908576058"/>
+		<rom name="track10.bin" size="19846176" crc="347d1626" md5="6ef2e0794b89c2a6931aa35d91f4cb36" sha1="9923a1761619a6cb24e2898dc8c8b849454a5ba1"/>
+		<rom name="track11.bin" size="28774368" crc="e0c9f5a8" md5="969bdfa152d4e5360ce3d290362ee404" sha1="0419f75d8b6d08bd9a05caf4a895993ff8f9306e"/>
+		<rom name="track12.bin" size="24249120" crc="b14db0e1" md5="8af368d0577bd18d38c8abb121afeda9" sha1="e6f4a3dc5c5ac9b5b865f503432c9f2909ffd049"/>
+		<rom name="track13.bin" size="17447136" crc="d4e7fc37" md5="1d387d970bccc1ab1978aef5d9d8ba22" sha1="27f88dabb75516b53e1a3db3ff552d9beace5c89"/>
+		<rom name="track14.bin" size="22071168" crc="2260897e" md5="e6d46817db1e6b546a904c908eff0de1" sha1="7522fc12626e58cff01f3d157da216574dd7e911"/>
+		<rom name="track15.bin" size="19712112" crc="f99bca36" md5="1b58e5aeeac655ed7fd0fb6bb463edb7" sha1="93a6c90d1b02d4c247aa6a183fcf99170b9d34fc"/>
+		<rom name="track16.bin" size="22071168" crc="6ffae471" md5="1487cbe9c13f9f6b7250462e1b5e312b" sha1="99d6fa9040c4b2bb135c5f2d6ba5a356138be5b3"/>
+		<rom name="track17.bin" size="24775968" crc="dba92c64" md5="07c124629b660d6f28073d244c19b6b2" sha1="d4ab9bf68cb18472c3dde4c9d45cae97064181fd"/>
+		<rom name="track18.bin" size="27508992" crc="50de73af" md5="29aa31efb0027555486c156423f4898b" sha1="ab15ce3db383fe3e7577cce60f169ddf18a72fbe"/>
+		<rom name="track19.bin" size="23148384" crc="8dc6f916" md5="a31f552065c035ec5897ac2bba936988" sha1="8ff4572c84f17aa09629be3c9bd7ce2d20eea940"/>
+		<rom name="track20.bin" size="23505888" crc="24fd4fcf" md5="73bf949473f7740b17469a74f5931223" sha1="05a5c08ed78ba38ff0fe73b8dab9d6e1ee41e665"/>
+		<rom name="track21.bin" size="1058400" crc="4fc4cd30" md5="f6b9dee48b2fe9b8259dee324074ecbd" sha1="40cb258a681d5f0f01934493957c2913a5125edc"/>
+		<rom name="track22.bin" size="1404144" crc="c42595f5" md5="e14fb6493140c4999f863673a103d2d1" sha1="61e4bf724e091fa4e2ebc8cbf311b92f18c970c3"/>
+		<rom name="track23.bin" size="1446480" crc="038b0bcc" md5="6a890727c7bf21462cd64e2de60c5e07" sha1="c6485fb73ce56e6c602872d68e97392f9b6e1436"/>
+		<rom name="track24.bin" size="3194016" crc="7f433a92" md5="098ffd2e4757d5d5864068efbce2c830" sha1="c1d8d9f1a9746bc8e458e2d6278333c20c7a7b85"/>
+		<rom name="track25.bin" size="1545264" crc="3049fb13" md5="2133fadcd96e1492f0a689e8528822a5" sha1="94757dd891973c2ef6cda9138350c593030c23f8"/>
+		<rom name="track26.bin" size="2655408" crc="a8ae3a54" md5="c29d4b9ab360d108601634c59c433b32" sha1="5d9c11dffcd573311096a050e04cc238a107e0f7"/>
+		<rom name="track27.bin" size="1368864" crc="aa5a90a6" md5="ecd2097e265a0bc51713c28c78dd2fd0" sha1="e7fb541f204ac8890207865487f549e964735a16"/>
+		<rom name="track28.bin" size="2434320" crc="cf2c5ffb" md5="136dfb361f765c4549a0585e83eb11da" sha1="158613312099510703320d76894579351fad1367"/>
+		<rom name="track29.bin" size="2417856" crc="df62115e" md5="02fcd9855650f29cfb5f006a8426db2d" sha1="9246a5e997d35f5667233a70daeffba7998bab29"/>
+		<rom name="track30.bin" size="10936800" crc="d786ed68" md5="67e2198ef6dc4c6c234ef791ee13bc8a" sha1="ea3b156235b3554b5d522054f83c811a3fc3188e"/>
 	</game>
 </datafile>

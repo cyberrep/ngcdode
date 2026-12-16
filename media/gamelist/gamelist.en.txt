@@ -1492,3 +1492,13 @@ Publisher=Capcom
 Genre=Fighting
 Region=WORLD
 Description=Homebrew Neo Geo CD port of Capcom's Street Fighter II, with two versions on one disc: Champion Edition, with the four bosses playable and mirror matches, and Hyper Fighting, faster and with new moves.
+
+[The King of Dragons]
+[The King Of Dragons (World) (Port)]
+[King of Dragons]
+Year=2026
+Developer=Teo Tormo
+Publisher=Capcom
+Genre=Action
+Region=WORLD
+Description=Homebrew Neo Geo port of Capcom's 1991 CPS-1 fantasy beat 'em up. Five heroes (Fighter, Elf, Wizard, Cleric and Dwarf) level up, find better weapons and shields and fight monsters on the way to the red dragon, alone or in pairs.

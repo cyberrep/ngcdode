@@ -1492,3 +1492,13 @@ Publisher=Capcom
 Genre=Lucha
 Region=WORLD
 Description=Conversión homebrew para Neo Geo CD del Street Fighter II de Capcom, con dos versiones en el mismo disco: Champion Edition, con los cuatro jefes jugables y combates entre el mismo personaje, y Hyper Fighting, más rápida y con golpes nuevos.
+
+[The King of Dragons]
+[The King Of Dragons (World) (Port)]
+[King of Dragons]
+Year=2026
+Developer=Teo Tormo
+Publisher=Capcom
+Genre=Acción
+Region=WORLD
+Description=Conversión homebrew para Neo Geo del beat 'em up de fantasía de Capcom de 1991, del CPS-1. Cinco héroes (Guerrero, Elfo, Mago, Clérigo y Enano) suben de nivel, consiguen mejores armas y escudos y se enfrentan a monstruos hasta el dragón rojo, solos o en pareja.
