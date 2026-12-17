@@ -8,7 +8,7 @@ Menu (`BOOT.ISO`), firmware (`.WAD`: loader + MCU) e ferramentas para o **Neo CD
 
 > **Prefere fazer no PC, ou precisa converter jogos?** Rode o **`generate_usb.py`** — um **único arquivo** que acerta os discos (`.chd`, `.nrg`, `.img`, `.iso` + mp3, `.zip`/`.7z`), baixa a arte, converte capas, telas e vídeos, monta os textos dos jogos e copia o menu e o firmware para o cartão.
 
-**Versões atuais:** menu **1.3.1** · firmware **NGCD 14** (loader NGCD 14 · MCU NGCD 00.15 · CPLD 00.03) · [histórico completo](CHANGELOG.pt.md)
+**Versões atuais:** menu **1.3.2** · firmware **NGCD 14** (loader NGCD 14 · MCU NGCD 00.15 · CPLD 00.03) · [histórico completo](CHANGELOG.pt.md)
 
 > ⚠️ **Requisito:** um **Neo CD SD Loader** (do projeto NeoCDSDLoader) instalado no console. Não funciona no CDZ. Jogos e BIOS **não** são fornecidos.
 
@@ -35,7 +35,7 @@ Menu (`BOOT.ISO`), firmware (`.WAD`: loader + MCU) e ferramentas para o **Neo CD
 | 🖼️ **6 modos de exibição** | Lista, Capas, Carrossel, Carrossel FX, Vitrine e Faixa. |
 | 🎬 **Prévia em vídeo** | Na lista, lida aos poucos do cartão enquanto toca. |
 | ⭐ **Favoritos, Recentes e Estatísticas** | Ranking dos mais jogados e contador de partidas. |
-| 🔎 **Filtro e ordenação** | Filtra por gênero e país; ordena por nome ou mais jogados. |
+| 🔎 **Filtro e ordenação** | Filtra por gênero, país e tipo (Oficial, Conversão, Homebrew, Port); ordena por nome ou mais jogados. |
 | 📝 **Ficha de cada jogo** | Título oficial, ano, país, gênero, desenvolvedora, produtora e a descrição completa, em 3 idiomas. |
 | 💾 **Saves** | Gerenciador console ↔ cartão SD, backup e restauração da memória inteira. |
 | 🧰 **Ferramentas do console** | Teste de controle, ajuste de imagem, informações do console e do SD Loader, **extração da BIOS** do seu console. |
@@ -115,7 +115,7 @@ O Neo CD SD Loader tem **três partes programáveis**, e um único arquivo **`.W
 | Loader | 0.11 (menu de pastas do SD Loader) | **NGCD 14**: carrega o menu NGCD ao ligar; menu dentro do jogo (Cheats e DIPs) |
 | MCU | 00.11 | **NGCD 00.15**: comandos de arquivo, *seek*, espaço do SD |
 | CPLD | 00.03 | 00.03 (o mesmo) |
-| Menu | lista de pastas | **NGCD 1.3.1** (`.ngcd/boot/BOOT.ISO`) |
+| Menu | lista de pastas | **NGCD 1.3.2** (`.ngcd/boot/BOOT.ISO`) |
 
 **Por que o MCU novo importa:** com o MCU 00.11, o console só sabe "ler o CD" de um jogo. Com o **NGCD 00.12**, o menu lê e grava arquivos no cartão. É isso que permite capas, telas e vídeos fora do `BOOT.ISO` (pasta `.ngcd/media`), os paks, as opções em `.ngcd/config`, o gerenciador de saves, a extração da BIOS e a atualização do firmware pelo menu. O menu também funciona com o MCU 00.11, só que sem esses recursos.
 
@@ -259,6 +259,8 @@ Jogo sem capa mostra a capa padrão (o CD do Neo Geo), também virada no Carross
 ### 🔎 Filtro
 
 **SELECT** (ou **START**) na lista de jogos abre duas colunas, **Gênero** e **País**, com caixinhas `[ ]` / `[X]`. Marque quantos quiser em cada uma; embaixo aparece quantos jogos passam no filtro.
+
+Na coluna da direita, abaixo de **País**, fica **Tipo**: Oficial, Conversão, Homebrew e Port (e Demo, Hack e Protótipo, se houver). O tipo vem do gamelist (`Type=`) ou, se o jogo não estiver nele, da etiqueta no nome da pasta, como (Homebrew) ou (Port). Só aparece quando o cartão tem jogos de mais de um tipo.
 
 ---
 

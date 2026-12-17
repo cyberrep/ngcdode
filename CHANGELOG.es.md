@@ -4,6 +4,7 @@
 
 Todo lo que cambió en el **menú** (`BOOT.ISO`), en el **firmware NGCD** (loader + MCU) y en las **herramientas** (página web y `generate_usb.py`), de la versión más nueva a la más antigua.
 
+- [Menú 1.3.2](#-menú-boot---132)
 - [Menú 1.3.1](#-menú-boot---131)
 - [Menú 1.3](#-menú-boot---13)
 - [Menú 1.2](#-menú-boot---12)
@@ -12,6 +13,23 @@ Todo lo que cambió en el **menú** (`BOOT.ISO`), en el **firmware NGCD** (loade
 - [Menú — antes de la 1.0 (versiones 0.x)](#-menú--antes-de-la-10-versiones-0x)
 - [Firmware NGCD](#-firmware-ngcd)
 - [Herramientas (página, generate_usb.py)](#-herramientas-página-generate_usbpy)
+
+---
+
+## 🚀 Menú (BOOT) - 1.3.2
+
+*Filtro por tipo de juego. El firmware es el mismo de la 1.3.*
+
+- **Filtro por tipo**: en el filtro (SELECT), la columna de la derecha ganó **TIPO**, con Oficial, Conversión, Homebrew y Port (y Demo, Hack y Prototipo, si hay). Se puede marcar más de uno. Solo aparece cuando la tarjeta tiene juegos de más de un tipo.
+- **De dónde viene el tipo**: del gamelist (`Type=`). Si el juego no está en el gamelist, de la etiqueta en el nombre de la carpeta, como (Homebrew), (Port) o (Conversion). Sin ninguno de los dos, cuenta como Oficial.
+- **Acerca de**: muestra Menú 1.3.2.
+
+### 🌐 Página y generate_usb.py
+- **Tipo de cada juego**: la página y generate_usb.py graban el tipo en la lista de la tarjeta. Graba la tarjeta otra vez para que el filtro por tipo use el gamelist.
+- **Gamelist**: tipo de los 159 juegos (114 Oficial, 26 Conversión, 12 Homebrew, 7 Port), texto nuevo de The King of Dragons (port de Teo Tormo) y la región que faltaba en 8 juegos.
+
+### 🧩 Firmware
+- **Sin cambios**: loader NGCD 14, MCU NGCD 00.15, CPLD 00.03 (los mismos de la 1.3).
 
 ---
 

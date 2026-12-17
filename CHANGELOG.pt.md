@@ -4,6 +4,7 @@
 
 Tudo o que mudou no **menu** (`BOOT.ISO`), no **firmware NGCD** (loader + MCU) e nas **ferramentas** (página web e `generate_usb.py`), da versão mais nova para a mais antiga.
 
+- [Menu 1.3.2](#-menu-boot---132)
 - [Menu 1.3.1](#-menu-boot---131)
 - [Menu 1.3](#-menu-boot---13)
 - [Menu 1.2](#-menu-boot---12)
@@ -12,6 +13,23 @@ Tudo o que mudou no **menu** (`BOOT.ISO`), no **firmware NGCD** (loader + MCU) e
 - [Menu — antes da 1.0 (versões 0.x)](#-menu--antes-da-10-versões-0x)
 - [Firmware NGCD](#-firmware-ngcd)
 - [Ferramentas (página, generate_usb.py)](#-ferramentas-página-generate_usbpy)
+
+---
+
+## 🚀 Menu (BOOT) - 1.3.2
+
+*Filtro por tipo de jogo. O firmware é o mesmo da 1.3.*
+
+- **Filtro por tipo**: no filtro (SELECT), a coluna da direita ganhou **TIPO**, com Oficial, Conversão, Homebrew e Port (e Demo, Hack e Protótipo, se houver). Dá para marcar mais de um. Só aparece quando o cartão tem jogos de mais de um tipo.
+- **De onde vem o tipo**: do gamelist (`Type=`). Se o jogo não estiver no gamelist, da etiqueta no nome da pasta, como (Homebrew), (Port) ou (Conversion). Sem nenhum dos dois, conta como Oficial.
+- **Sobre**: mostra Menu 1.3.2.
+
+### 🌐 Página e generate_usb.py
+- **Tipo de cada jogo**: a página e o generate_usb.py gravam o tipo na lista do cartão. Grave o cartão de novo para o filtro por tipo usar o gamelist.
+- **Gamelist**: tipo dos 159 jogos (114 Oficial, 26 Conversão, 12 Homebrew, 7 Port), texto novo do The King of Dragons (port do Teo Tormo) e a região que faltava em 8 jogos.
+
+### 🧩 Firmware
+- **Sem mudança**: loader NGCD 14, MCU NGCD 00.15, CPLD 00.03 (os mesmos da 1.3).
 
 ---
 
